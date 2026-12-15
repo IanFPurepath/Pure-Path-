@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" type="image/png" href="/Favicon%20PP.png">
   <title>PurePath — Scan Your Home for Microplastics</title>
-  <meta name="description" content="Scan your home for microplastics with PurePath, an AI camera app that flags plastic risks in your kitchen, bedroom, and bathroom and suggests safer swaps." />
+  <meta name="description" content="Photograph the items you use most and PurePath identifies their materials, researches them with verified sources and shows safer swaps. Start with a free Kitchen scan." />
   <!-- Open Graph / social share -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="PurePath — Scan Your Home for Microplastics" />
-  <meta property="og:description" content="Spot everyday plastic and material risks in your home, and find safer swaps. Now live on the App Store." />
+  <meta property="og:description" content="Scan the items you use most, see the research behind your results, and find safer swaps. Start with a free Kitchen scan." />
   <meta property="og:url" content="https://www.purepath.digital/" />
   <meta property="og:image" content="https://www.purepath.digital/og-image-v2.png?v=3" />
   <meta property="og:image:width" content="1200" />
@@ -17,7 +17,7 @@
   <meta property="og:image:alt" content="PurePath — Scan Your Home for Microplastics" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="PurePath — Scan Your Home for Microplastics" />
-  <meta name="twitter:description" content="Spot everyday plastic and material risks in your home, and find safer swaps. Now live on the App Store." />
+  <meta name="twitter:description" content="Scan the items you use most, see the research behind your results, and find safer swaps. Start with a free Kitchen scan." />
   <meta name="twitter:image" content="https://www.purepath.digital/og-image-v2.png?v=3" />
   <link rel="canonical" href="https://www.purepath.digital/" />
   <!-- Structured Data — tells Google this is an app -->
@@ -28,7 +28,7 @@
     "name": "PurePath",
     "operatingSystem": "iOS",
     "applicationCategory": "HealthApplication",
-    "description": "AI-powered home scanner that detects microplastic exposure risks in your kitchen, bedroom, and bathroom and recommends safer swaps.",
+    "description": "AI home scanner that identifies the materials in the items you use most in your kitchen, bedroom and bathroom, shows the research behind each result, and recommends safer swaps.",
     "url": "https://www.purepath.digital/",
     "installUrl": "https://apps.apple.com/ca/app/id6790146068",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -38,6 +38,106 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+  /* v14 homepage sections: What you scan, Start free, research chip, small screens */
+/* What you scan */
+.scan-items{padding:10px 58px 54px;text-align:center}
+.scan-items>h2{margin:10px 0 8px;font-size:31px;letter-spacing:-.03em;text-wrap:balance}
+.scan-items>.lead{margin:0 auto 26px;max-width:640px;color:#a6afb7;font-size:14px;line-height:1.6}
+.room-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:16px;max-width:1080px;margin:auto;text-align:left}
+.room-card{min-width:0;border:1px solid rgba(49,195,245,.36);border-radius:15px;padding:18px 20px 16px;background:linear-gradient(145deg,rgba(4,19,29,.95),rgba(2,11,17,.95))}
+.room-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.room-head h3{margin:0;font-size:16px}
+.room-badge{font-size:9.5px;font-weight:850;letter-spacing:.14em;padding:4px 9px;border-radius:999px;border:1px solid rgba(67,221,255,.6);color:var(--cyan)}
+.room-badge.lock{border-color:rgba(152,163,173,.5);color:#aeb7be}
+.item-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.item-list li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:11px;align-items:start}
+.item-ico{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;border:1px solid rgba(48,188,255,.5);background:rgba(6,28,42,.65)}
+.item-ico .ui-icon{width:20px;height:20px}
+.item-list b{display:block;font-size:13.5px}
+.item-list span{display:block;color:#9aa6ae;font-size:11.5px;line-height:1.45}
+.item-list .extra{color:var(--cyan)}
+.scan-foot{max-width:720px;margin:18px auto 0;color:#7f8f99;font-size:11.5px;line-height:1.55}
+
+/* Free kitchen */
+.free-section{padding:22px 110px 40px;align-items:center;gap:40px}
+.free-copy{max-width:540px;min-width:0}
+.free-copy h2{margin:10px 0 16px;font-size:34px;line-height:1.14;letter-spacing:-.03em}
+.free-copy p{margin:0 0 16px;color:#abb5bc;font-size:14.5px;line-height:1.65}
+.free-steps{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px;counter-reset:fs}
+.free-steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;color:#c9d2d8;font-size:13.5px;line-height:1.5;counter-increment:fs}
+.free-steps li::before{content:counter(fs);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--cyan);color:#00141d;font-size:11px;font-weight:850}
+.free-visual{position:relative;min-height:445px;display:grid;place-items:center}
+
+/* insights phone uses the new paid summary */
+.phone-summary img{object-position:top center}
+.source-chip{display:inline-flex;align-items:center;gap:6px;margin-top:4px;padding:3px 9px;border-radius:999px;border:1px solid rgba(48,188,255,.45);color:#7fe6ff;font-size:10.5px;font-weight:700}
+
+
+.hero .free-note{font-size:12px;color:#9fb0bb;margin-top:12px}
+.hero .free-note b{color:var(--cyan)}
+.mini-step{width:104px}
+@media(max-width:980px){
+  .scan-items{padding:10px 24px 44px}
+  .room-grid{grid-template-columns:1fr}
+  .free-section{grid-template-columns:1fr;padding:10px 24px 34px}
+  .free-copy{margin:auto}
+}
+@media(max-width:620px){
+  .hero h1{font-size:42px}
+  .mini-step{width:auto;flex:1;min-width:0}
+  .scan-items>h2,.free-copy h2{font-size:27px}
+  .hero-visual{min-height:620px}
+  .scan-rings{width:100%;max-width:520px}
+  .scan-rings span:nth-child(1){width:100%}
+  .insight-visual::before{width:100%}
+}
+/* very narrow screens (side panels, small phones) */
+@media(max-width:420px){
+.site-header{padding-left:16px;height:72px}
+.brand-mark{width:36px!important;height:36px!important}
+.brand-name{font-size:20px}
+.hero{padding:18px 16px 10px}
+.hero h1{font-size:36px;line-height:1}
+.hero-sub{font-size:15px}
+.mini-flow{gap:4px}
+.mini-connector{width:14px;margin-top:27px}
+.mini-step strong{font-size:14px}
+.mini-step span{font-size:11px}
+.app-store-cta{font-size:15px;padding:15px 18px}
+.hero-visual{min-height:540px}
+.phone-hero{width:252px;height:516px;border-radius:40px}
+.phone-hero .screen{border-radius:32px}
+.scan-rings{display:none}
+.science-strip{margin:0 16px 36px;padding:16px 14px 6px}
+.scan-items{padding:6px 16px 38px}
+.scan-items>h2,.free-copy h2,.how-section>h2{font-size:24px}
+.insight-copy>h2{font-size:25px}
+.about-copy>h2{font-size:29px}
+.room-card{padding:15px 14px 13px}
+.about-section{padding-left:16px;padding-right:16px}
+.how-section{padding-left:16px;padding-right:16px}
+.free-section,.insights-section{padding-left:16px;padding-right:16px}
+.free-visual,.insight-visual{min-height:400px}
+.phone-summary{width:210px;height:392px;border-radius:30px}
+.phone-summary .screen{border-radius:23px}
+.insight-visual::before,.insight-visual::after{display:none}
+.molecule{display:none}
+.launch-card{margin:12px 16px 22px;padding:16px;gap:14px;grid-template-columns:44px minmax(0,1fr)}
+.launch-icon{width:44px;height:44px}
+.launch-icon .ui-icon.large{width:30px;height:30px}
+.launch-copy h2{font-size:17px}
+.site-footer{padding:0 16px 28px}
+.about-tag-two{top:46px;right:10px}
+.about-tag-one{left:10px;top:12px}
+.eyebrow-pill{font-size:10px;letter-spacing:.14em;padding:6px 12px}
+}
+@media(max-width:340px){
+.hero h1{font-size:32px}
+.mini-step span{display:none}
+.phone-hero{width:232px;height:476px}
+}
+  </style>
   <!-- X conversion tracking base code (consent-gated) -->
   <script>
   function ppLoadPixel(){
@@ -71,6 +171,7 @@
       </a>
       <nav class="desktop-nav" aria-label="Primary navigation">
         <a class="active" href="#top">Home</a>
+        <a href="#scan">What You Scan</a>
         <a href="#how">How It Works</a>
         <a href="#science">Our Approach</a>
         <a href="faq.html">FAQ</a>
@@ -84,6 +185,7 @@
 <div class="pp-menu-overlay" id="ppMenuOverlay"></div>
 <nav class="pp-menu" id="ppMenu" aria-label="Mobile navigation">
   <a href="#top">Home</a>
+  <a href="#scan">What You Scan</a>
   <a href="#how">How It Works</a>
   <a href="#science">Our Approach</a>
   <a href="faq.html">FAQ</a>
@@ -117,200 +219,200 @@ m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(
 })();
 </script>
     <main>
-      <section class="hero section-grid">
-        <div class="hero-copy">
-          <div class="eyebrow-pill">NOW LIVE ON THE APP STORE</div>
-          <h1>Find what's exposing you.<br><span>See the risks. Make the swaps.</span></h1>
-          <p class="hero-sub">PurePath helps you identify potential microplastic exposure sources in your home and shows you what to change first.</p>
+    <section class="hero section-grid">
+      <div class="hero-copy">
+        <div class="eyebrow-pill">NOW LIVE ON THE APP STORE</div>
+        <h1>Find what's exposing you.<br><span>See the risks. Make the swaps.</span></h1>
+        <p class="hero-sub">Photograph the items you use most. PurePath identifies each one, researches its materials with verified sources, and shows you what to change first.</p>
 
-          <div class="mini-flow" aria-label="Scan, Analyze, Improve">
-            <div class="mini-step">
-              <div class="icon-box">
-                <svg class="ui-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 16h6l3-5h7l3 5h5a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5H12a5 5 0 0 1-5-5V21a5 5 0 0 1 5-5Z"/><circle cx="24" cy="28" r="7"/></svg>
-              </div>
-            <strong>Scan</strong><span>Scan your kitchen,<br>bedroom, and bathroom.</span>
-            </div>
-            <div class="mini-connector"></div>
-            <div class="mini-step">
-              <div class="icon-box">
-                <svg class="ui-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="5"/><circle cx="9" cy="24" r="4"/><circle cx="39" cy="24" r="4"/><circle cx="24" cy="9" r="4"/><circle cx="24" cy="39" r="4"/><path d="M13 24h6m10 0h6M24 13v6m0 10v6M12 21l9-9m6 24 9-9M12 27l9 9m6-24 9 9"/></svg>
-              </div>
-             <strong>Analyze</strong><span>AI spots materials<br>and signs of wear.</span>
-            </div>
-            <div class="mini-connector"></div>
-            <div class="mini-step">
-              <div class="icon-box">
-                <svg class="ui-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 39 11v11c0 10-6 17-15 21C15 39 9 32 9 22V11L24 5Z"/><path d="m17 24 5 5 10-11"/></svg>
-              </div>
-             <strong>Improve</strong><span>Target key swaps.<br>Lower your<br>exposure.</span>
-            </div>
+        <div class="mini-flow" aria-label="Scan, Research, Improve">
+          <div class="mini-step">
+            <div class="icon-box"><svg class="ui-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 16h6l3-5h7l3 5h5a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5H12a5 5 0 0 1-5-5V21a5 5 0 0 1 5-5Z"/><circle cx="24" cy="28" r="7"/></svg></div>
+            <strong>Scan</strong><span>Photograph the items you use most.</span>
           </div>
-
-          <a class="pill-button app-store-cta" href="https://apps.apple.com/ca/app/id6790146068" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.86-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.65-.39 6.58 1.1 8.73.73 1.05 1.6 2.23 2.73 2.19 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.3-3.5ZM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.64-1.05 1.68-.92 2.67.97.07 1.96-.5 2.56-1.22Z"/></svg><span>Download on the App Store</span></a>
-          <div class="form-note"><strong>Available now for iPhone.</strong></div>
+          <div class="mini-connector"></div>
+          <div class="mini-step">
+            <div class="icon-box"><svg class="ui-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="21" r="12"/><path d="m30 30 10 10"/><path d="M15 21h12M21 15v12"/></svg></div>
+            <strong>Research</strong><span>AI identifies it and checks real research.</span>
+          </div>
+          <div class="mini-connector"></div>
+          <div class="mini-step">
+            <div class="icon-box"><svg class="ui-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 39 11v11c0 10-6 17-15 21C15 39 9 32 9 22V11L24 5Z"/><path d="m17 24 5 5 10-11"/></svg></div>
+            <strong>Improve</strong><span>Target key swaps. Lower your exposure.</span>
+          </div>
         </div>
 
-        <div class="hero-visual" aria-label="PurePath app preview">
-          <div class="particle-field"></div>
-          <div class="phone phone-hero">
-            <div class="phone-notch"></div>
-            <div class="screen screen-top">
-              <img class="app-screen-image" src="purepath-home.jpg" alt="PurePath app home screen" />
-              <div class="scanner-window" aria-hidden="true">
-                <img src="purepath-house-tight.png" alt="" />
-              </div>
-            </div>
-          </div>
-          <div class="scan-rings" aria-hidden="true"><span></span><span></span><span></span></div>
-        </div>
-      </section>
+        <a class="pill-button app-store-cta" href="https://apps.apple.com/ca/app/id6790146068" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.86-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.65-.39 6.58 1.1 8.73.73 1.05 1.6 2.23 2.73 2.19 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.3-3.5ZM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.64-1.05 1.68-.92 2.67.97.07 1.96-.5 2.56-1.22Z"/></svg><span>Download on the App Store</span></a>
+        <div class="free-note"><b>Start with a free Kitchen scan.</b> Available now for iPhone.</div>
+      </div>
 
-      <section id="science" class="science-strip">
-        <div class="strip-title">BUILT ON SCIENCE. DESIGNED FOR YOU.</div>
-        <div class="science-grid">
+      <div class="hero-visual" aria-label="PurePath app preview">
+        <div class="particle-field"></div>
+        <div class="phone phone-hero">
+          <div class="phone-notch"></div>
+          <div class="screen screen-top">
+            <img class="app-screen-image" src="purepath-home.jpg" alt="PurePath app home screen">
+            <div class="scanner-window" aria-hidden="true"><img src="purepath-house-tight.png" alt=""></div>
+          </div>
+        </div>
+        <div class="scan-rings" aria-hidden="true"><span></span><span></span><span></span></div>
+      </div>
+    </section>
+
+    <section id="science" class="science-strip">
+      <div class="strip-title">BUILT ON RESEARCH. BASED ON YOUR SCAN.</div>
+      <div class="science-grid">
+        <article>
+          <div class="strip-icon"><svg class="ui-icon" viewBox="0 0 48 48"><path d="M18 5h12M21 5v12L10 37a4 4 0 0 0 4 6h20a4 4 0 0 0 4-6L27 17V5"/><path d="M15 32h18"/><circle cx="21" cy="27" r="1.5"/><circle cx="28" cy="34" r="1.5"/></svg></div>
+          <div><h3>Research you can open</h3><p>Every result links to the verified studies and manufacturer sources behind it.</p></div>
+        </article>
+        <article>
+          <div class="strip-icon"><svg class="ui-icon" viewBox="0 0 48 48"><path d="M12 16h6l3-5h7l3 5h5a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5H12a5 5 0 0 1-5-5V21a5 5 0 0 1 5-5Z"/><circle cx="24" cy="28" r="7"/></svg></div>
+          <div><h3>Your scan, your results</h3><p>Results use your own photos and the materials found on your items, not generic warnings.</p></div>
+        </article>
+        <article>
+          <div class="strip-icon"><svg class="ui-icon" viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><path d="M19 19a5 5 0 1 1 7 4.6c-1.3.6-2 1.6-2 3V28"/><circle cx="24" cy="34" r="1.2"/></svg></div>
+          <div><h3>No guessing</h3><p>If a material can't be confirmed, PurePath asks you or requests a label photo instead.</p></div>
+        </article>
+        <article>
+          <div class="strip-icon"><svg class="ui-icon" viewBox="0 0 48 48"><circle cx="24" cy="24" r="15"/><circle cx="24" cy="24" r="8"/><path d="m30 18 10-10M34 8h6v6"/></svg></div>
+          <div><h3>Actionable</h3><p>See exactly what lowered your score and which swap would help most.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="scan" class="scan-items">
+      <div class="section-kicker">WHAT YOU SCAN</div>
+      <h2>Seven everyday items. One photo each.</h2>
+      <p class="lead">PurePath looks at the item you use most in each category, because that's where most of your contact happens.</p>
+      <div class="room-grid">
+        <article class="room-card">
+          <div class="room-head"><h3>Kitchen</h3><span class="room-badge">FREE SCAN</span></div>
+          <ul class="item-list">
+            <li><div class="item-ico"><svg class="ui-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="26" r="12"/><path d="M32 22h11"/></svg></div><div><b>Most-used pan</b><span>The cooking surface and its wear.</span><span class="extra">+ Second pan: paid extra scan</span></div></li>
+            <li><div class="item-ico"><svg class="ui-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="18" width="32" height="20" rx="4"/><path d="M6 14h36v4H6z"/></svg></div><div><b>Meal container</b><span>The container and its lid, checked separately.</span></div></li>
+            <li><div class="item-ico"><svg class="ui-icon" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="13" rx="7" ry="9"/><path d="M24 22v20"/></svg></div><div><b>Cooking utensil</b><span>The end that touches your food.</span></div></li>
+            <li><div class="item-ico"><svg class="ui-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="12" width="30" height="24" rx="4"/><path d="M37 22h5v4h-5"/></svg></div><div><b>Cutting board</b><span>The cutting surface and knife wear.</span></div></li>
+          </ul>
+        </article>
+        <article class="room-card">
+          <div class="room-head"><h3>Bedroom</h3><span class="room-badge lock">FULL SCAN</span></div>
+          <ul class="item-list">
+            <li><div class="item-ico"><svg class="ui-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 34V18M6 28h36v6M42 34V24a4 4 0 0 0-4-4H20v8"/><circle cx="13" cy="23" r="3"/></svg></div><div><b>Bedsheets</b><span>Fibre content, read from the care label when needed.</span></div></li>
+            <li><div class="item-ico"><svg class="ui-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 16c6-4 26-4 32 0 2 6 2 10 0 16-6 4-26 4-32 0-2-6-2-10 0-16Z"/></svg></div><div><b>Pillow</b><span>The fill and the outer shell, checked separately.</span></div></li>
+          </ul>
+        </article>
+        <article class="room-card">
+          <div class="room-head"><h3>Bathroom</h3><span class="room-badge lock">FULL SCAN</span></div>
+          <ul class="item-list">
+            <li><div class="item-ico"><svg class="ui-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="14" width="32" height="20" rx="5"/><path d="M14 20h20M14 26h20"/></svg></div><div><b>Bath mat</b><span>The top and the backing, checked separately.</span></div></li>
+          </ul>
+        </article>
+      </div>
+      <p class="scan-foot">If a label or the underside is needed to confirm a material, the app asks for one extra photo. You can always skip it. Cooking utensils and cutting boards are always one photo.</p>
+    </section>
+
+    <section id="about" class="about-section section-grid">
+      <div class="about-copy">
+        <div class="section-kicker left">ABOUT PUREPATH</div>
+        <h2>Knowledge is power.<br><span>Action is protection.</span></h2>
+        <p class="about-lead">Microplastics can come from everyday materials throughout the home. PurePath uses camera-based AI, verified research and the details you confirm to help you understand which items may contribute most to potential exposure, and what to change first.</p>
+        <div class="about-points">
           <article>
-            <div class="strip-icon"><svg class="ui-icon" viewBox="0 0 48 48"><path d="M18 5h12M21 5v12L10 37a4 4 0 0 0 4 6h20a4 4 0 0 0 4-6L27 17V5"/><path d="M15 32h18"/><circle cx="21" cy="27" r="1.5"/><circle cx="28" cy="34" r="1.5"/></svg></div>
-            <div><h3>Science-informed</h3><p>PurePath uses peer-reviewed research to help evaluate materials and conditions associated with microplastic exposure.</p></div>
+            <div class="about-point-icon"><svg class="ui-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 39 11v11c0 10-6 17-15 21C15 39 9 32 9 22V11L24 5Z"/><path d="M16 24h16M24 16v16"/></svg></div>
+            <div><h3>Identify potential exposure sources</h3><p>PurePath reads the materials and visible wear on the items you use most, from your photo and, when needed, the label.</p></div>
           </article>
           <article>
-            <div class="strip-icon"><svg class="ui-icon" viewBox="0 0 48 48"><path d="M20 7c-5 0-8 4-8 8 0 1 .2 2 .6 3A8 8 0 0 0 10 34c1 4 4 7 9 7 2 0 4-1 5-2 1 1 3 2 5 2 5 0 8-3 9-7a8 8 0 0 0-2.6-16A8 8 0 0 0 28 7c-2 0-3 .7-4 2-1-1.3-2-2-4-2Z"/><path d="M24 9v30M17 15c3 0 5 2 5 5M31 15c-3 0-5 2-5 5M16 30c4 0 6 2 6 5M32 30c-4 0-6 2-6 5"/></svg></div>
-            <div><h3>AI-powered</h3><p>Advanced AI identifies visible materials and wear patterns.</p></div>
+            <div class="about-point-icon"><svg class="ui-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 13h22M8 24h15M8 35h19"/><circle cx="36" cy="13" r="4"/><circle cx="29" cy="24" r="4"/><circle cx="34" cy="35" r="4"/></svg></div>
+            <div><h3>Get clear, personalized recommendations</h3><p>See the swaps that would raise your score the most, starting with your highest-priority items.</p></div>
           </article>
           <article>
-            <div class="strip-icon"><svg class="ui-icon" viewBox="0 0 48 48"><circle cx="24" cy="15" r="7"/><path d="M9 42c1-10 6-15 15-15s14 5 15 15"/></svg></div>
-            <div><h3>Personalized</h3><p>Get recommendations customized for your home.</p></div>
-          </article>
-          <article>
-            <div class="strip-icon"><svg class="ui-icon" viewBox="0 0 48 48"><circle cx="24" cy="24" r="15"/><circle cx="24" cy="24" r="8"/><path d="m30 18 10-10M34 8h6v6"/></svg></div>
-            <div><h3>Actionable</h3><p>Small wins, clear priorities. Start with what matters most.</p></div>
+            <div class="about-point-icon"><svg class="ui-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 39V10M8 39h32"/><path d="m13 32 8-9 7 5 10-14"/><path d="M33 14h5v5"/></svg></div>
+            <div><h3>Track progress over time</h3><p>Re-scan an item after you change it and see how your room and home scores update.</p></div>
           </article>
         </div>
-      </section>
-
-
-      <section id="about" class="about-section section-grid">
-        <div class="about-copy">
-          <div class="section-kicker left">ABOUT PUREPATH</div>
-          <h2>Knowledge is power.<br><span>Action is protection.</span></h2>
-          <p class="about-lead">
-            Microplastics can come from everyday materials throughout the home.
-            PurePath uses camera-based AI and science-informed analysis to help you
-            understand which items may contribute most to potential exposure and
-            what to change first.
-          </p>
-
-          <div class="about-points">
-            <article>
-              <div class="about-point-icon">
-                <svg class="ui-icon" viewBox="0 0 48 48" aria-hidden="true">
-                  <path d="M24 5 39 11v11c0 10-6 17-15 21C15 39 9 32 9 22V11L24 5Z"/>
-                  <path d="M16 24h16M24 16v16"/>
-                </svg>
-              </div>
-              <div>
-                <h3>Identify potential exposure sources</h3>
-                <p>PurePath analyzes visible materials, surface condition and wear to flag items that may contribute to potential microplastic exposure.</p>
-              </div>
-            </article>
-
-            <article>
-              <div class="about-point-icon">
-                <svg class="ui-icon" viewBox="0 0 48 48" aria-hidden="true">
-                  <path d="M8 13h22M8 24h15M8 35h19"/>
-                  <circle cx="36" cy="13" r="4"/>
-                  <circle cx="29" cy="24" r="4"/>
-                  <circle cx="34" cy="35" r="4"/>
-                </svg>
-              </div>
-              <div>
-                <h3>Get clear, personalized recommendations</h3>
-                <p>See the swaps and practical changes that can address your highest-priority exposure sources first.</p>
-              </div>
-            </article>
-
-            <article>
-              <div class="about-point-icon">
-                <svg class="ui-icon" viewBox="0 0 48 48" aria-hidden="true">
-                  <path d="M8 39V10M8 39h32"/>
-                  <path d="m13 32 8-9 7 5 10-14"/>
-                  <path d="M33 14h5v5"/>
-                </svg>
-              </div>
-              <div>
-                <h3>Track progress over time</h3>
-                <p>Re-scan after making changes and compare your updated results to see how your home profile changes over time.</p>
-              </div>
-            </article>
-          </div>
+      </div>
+      <div class="about-visual">
+        <div class="about-image-card">
+          <img src="about-kitchen.jpg" alt="Household kitchen materials being reviewed">
+          <div class="about-scan-grid" aria-hidden="true"></div>
+          <div class="about-tag about-tag-one" aria-hidden="true"><span></span> MATERIAL ANALYSIS</div>
+          <div class="about-tag about-tag-two" aria-hidden="true"><span></span> VISIBLE WEAR</div>
+          <div class="about-scan-target target-one" aria-hidden="true"></div>
+          <div class="about-scan-target target-two" aria-hidden="true"></div>
+          <div class="about-image-caption">PUREPATH VISION ANALYSIS</div>
         </div>
-
-        <div class="about-visual">
-          <div class="about-image-card">
-            <img src="about-kitchen.jpg" alt="Household kitchen materials being reviewed" />
-            <div class="about-scan-grid" aria-hidden="true"></div>
-            <div class="about-tag about-tag-one" aria-hidden="true">
-              <span></span> MATERIAL ANALYSIS
-            </div>
-            <div class="about-tag about-tag-two" aria-hidden="true">
-              <span></span> VISIBLE WEAR
-            </div>
-            <div class="about-scan-target target-one" aria-hidden="true"></div>
-            <div class="about-scan-target target-two" aria-hidden="true"></div>
-            <div class="about-image-caption">PUREPATH VISION ANALYSIS</div>
-          </div>
-          <div class="about-note">
-            <div class="about-note-icon">i</div>
-            <p>PurePath uses visual analysis and user-provided information to estimate relative exposure potential. It does not measure microplastics in the body or provide a medical diagnosis.</p>
-          </div>
+        <div class="about-note">
+          <div class="about-note-icon">i</div>
+          <p>PurePath uses visual analysis, published research and the information you confirm to estimate relative exposure potential. It does not measure microplastics in your home or body and does not provide a medical diagnosis.</p>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section id="how" class="how-section">
-        <div class="section-kicker">HOW IT WORKS</div>
-        <h2>3 simple steps to lower potential exposure</h2>
-        <div class="how-grid">
-          <article class="how-card">
-            <div class="how-circle"><svg class="ui-icon large" viewBox="0 0 48 48"><path d="M12 16h6l3-5h7l3 5h5a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5H12a5 5 0 0 1-5-5V21a5 5 0 0 1 5-5Z"/><circle cx="24" cy="28" r="7"/></svg></div><div class="step-num">1</div>
-            <h3>Scan your home</h3><p>Take a guided indoor scan of key items in your kitchen, bedroom, and bathroom.</p>
-          </article>
-          <div class="dotted-line"></div>
-          <article class="how-card">
-            <div class="how-circle"><svg class="ui-icon large" viewBox="0 0 48 48"><path d="M20 7c-5 0-8 4-8 8 0 1 .2 2 .6 3A8 8 0 0 0 10 34c1 4 4 7 9 7 2 0 4-1 5-2 1 1 3 2 5 2 5 0 8-3 9-7a8 8 0 0 0-2.6-16A8 8 0 0 0 28 7c-2 0-3 .7-4 2-1-1.3-2-2-4-2Z"/><path d="M24 9v30M17 15c3 0 5 2 5 5M31 15c-3 0-5 2-5 5M16 30c4 0 6 2 6 5M32 30c-4 0-6 2-6 5"/></svg></div><div class="step-num">2</div>
-            <h3>AI analyzes materials &amp; wear</h3><p>AI analyzes visible materials, surface condition and wear patterns associated with potential microplastic exposure.</p>
-          </article>
-          <div class="dotted-line"></div>
-          <article class="how-card">
-            <div class="how-circle"><svg class="ui-icon large" viewBox="0 0 48 48"><path d="M24 5 39 11v11c0 10-6 17-15 21C15 39 9 32 9 22V11L24 5Z"/><path d="m17 24 5 5 10-11"/></svg></div><div class="step-num">3</div>
-            <h3>Get your results</h3><p>See your exposure score, top exposure sources, and personalized steps to lower your exposure.</p>
-          </article>
-        </div>
-      </section>
+    <section id="how" class="how-section">
+      <div class="section-kicker">HOW IT WORKS</div>
+      <h2>3 simple steps to lower potential exposure</h2>
+      <div class="how-grid">
+        <article class="how-card">
+          <div class="how-circle"><svg class="ui-icon large" viewBox="0 0 48 48"><path d="M12 16h6l3-5h7l3 5h5a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5H12a5 5 0 0 1-5-5V21a5 5 0 0 1 5-5Z"/><circle cx="24" cy="28" r="7"/></svg></div><div class="step-num">1</div>
+          <h3>Scan the items you use most</h3><p>One guided photo per item across your kitchen, bedroom and bathroom. Start free with your kitchen.</p>
+        </article>
+        <div class="dotted-line"></div>
+        <article class="how-card">
+          <div class="how-circle"><svg class="ui-icon large" viewBox="0 0 48 48"><circle cx="21" cy="21" r="12"/><path d="m30 30 10 10"/><path d="M15 21h12M21 15v12"/></svg></div><div class="step-num">2</div>
+          <h3>AI identifies and researches</h3><p>AI confirms each item's materials, then searches for research while you keep scanning.</p>
+        </article>
+        <div class="dotted-line"></div>
+        <article class="how-card">
+          <div class="how-circle"><svg class="ui-icon large" viewBox="0 0 48 48"><path d="M24 5 39 11v11c0 10-6 17-15 21C15 39 9 32 9 22V11L24 5Z"/><path d="m17 24 5 5 10-11"/></svg></div><div class="step-num">3</div>
+          <h3>Get your results</h3><p>See your scores, exactly what affected them, the sources behind them, and the swaps that help most.</p>
+        </article>
+      </div>
+    </section>
 
-      <section id="insights" class="insights-section section-grid">
-        <div class="insight-visual">
-          <div class="phone phone-summary"><div class="phone-notch"></div><div class="screen"><img src="exposure-summary.jpg" alt="PurePath Exposure Summary with elevated exposure status" /></div></div>
-          <div class="molecule molecule-left" aria-hidden="true"></div>
-        </div>
-        <div class="insight-copy">
-          <div class="section-kicker left">PERSONAL INSIGHTS</div>
-          <h2>Know what may be driving your exposure.<br>Change what matters first.</h2>
-          <div class="feature-list">
-            <article><div class="feature-icon"><svg class="ui-icon" viewBox="0 0 48 48"><path d="M9 31a16 16 0 1 1 30 0"/><path d="m24 24 10-8"/><circle cx="24" cy="24" r="2"/></svg></div><div><h3>Home Exposure Score</h3><p>Quick view of your home’s overall exposure potential.</p></div></article>
-            <article><div class="feature-icon"><svg class="ui-icon" viewBox="0 0 48 48"><path d="M10 11h28v26H10z"/><path d="M16 18h16M16 24h10M16 30h13"/><circle cx="36" cy="30" r="3"/></svg></div><div><h3>Top Exposure Sources</h3><p>See the items contributing most to your estimated exposure.</p></div></article>
-            <article><div class="feature-icon"><svg class="ui-icon" viewBox="0 0 48 48"><path d="M39 8C23 9 14 18 12 32c7-7 14-10 23-12-6 3-11 7-15 13"/><path d="M12 32c0 5 3 8 8 8"/></svg></div><div><h3>Lower-Exposure Swaps</h3><p>Personalized product swaps that can help reduce the biggest exposure contributors.</p></div></article>
-            <article><div class="feature-icon"><svg class="ui-icon" viewBox="0 0 48 48"><path d="M37 15a15 15 0 1 0 2 15"/><path d="M37 7v8h-8"/></svg></div><div><h3>Track Your Progress</h3><p>Re-scan after making changes and compare your updated score.</p></div></article>
-          </div>
-          <div class="molecule molecule-right" aria-hidden="true"></div>
-        </div>
-        <p class="score-disclaimer">PurePath scores estimate relative exposure potential based on detected materials, visible condition and user-provided information.<br>They do not measure microplastics in the body or provide a medical diagnosis.</p>
-      </section>
+    <section id="free" class="free-section section-grid">
+      <div class="free-copy">
+        <div class="section-kicker left">START FREE</div>
+        <h2>Start free with your kitchen.</h2>
+        <p>Scan your pan, meal container, cooking utensil and cutting board at no cost. PurePath identifies and researches all four before you decide anything.</p>
+        <ol class="free-steps">
+          <li>Scan your four kitchen items. See what PurePath found on each one.</li>
+          <li>Unlock your Kitchen score, the research behind it and your Safe Swaps. They're ready the moment you unlock.</li>
+          <li>Add your bedroom, bathroom and a second pan to get your full Home score.</li>
+        </ol>
+        <a class="pill-button app-store-cta" href="https://apps.apple.com/ca/app/id6790146068" target="_blank" rel="noopener"><span>Start your free Kitchen scan</span></a>
+      </div>
+      <div class="free-visual">
+        <div class="phone phone-summary"><div class="phone-notch"></div><div class="screen"><img src="kitchen-summary-free.jpg" loading="lazy" alt="Locked Kitchen Summary showing the four items found, with the score and research locked"></div></div>
+      </div>
+    </section>
 
-      <section id="early-access" class="launch-card">
-        <div class="launch-icon"><svg class="ui-icon large" viewBox="0 0 48 48"><path d="M24 5 39 11v11c0 10-6 17-15 21C15 39 9 32 9 22V11L24 5Z"/><path d="m17 24 5 5 10-11"/></svg></div>
-        <div class="launch-copy"><h2>PurePath is live.<br>Start your home scan today.</h2><p><strong>Available now on the App Store for iPhone.</strong></p></div>
-        <a class="pill-button app-store-cta launch-app-cta" href="https://apps.apple.com/ca/app/id6790146068" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.86-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.65-.39 6.58 1.1 8.73.73 1.05 1.6 2.23 2.73 2.19 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.3-3.5ZM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.64-1.05 1.68-.92 2.67.97.07 1.96-.5 2.56-1.22Z"/></svg><span>Download on the App Store</span></a>
-      </section>
-    </main>
+    <section id="insights" class="insights-section section-grid">
+      <div class="insight-visual">
+        <div class="phone phone-summary"><div class="phone-notch"></div><div class="screen"><img src="kitchen-summary-paid.jpg" loading="lazy" alt="Kitchen Summary with a score of 88, the customer's scanned items and research source links"></div></div>
+        <div class="molecule molecule-left" aria-hidden="true"></div>
+      </div>
+      <div class="insight-copy">
+        <div class="section-kicker left">PERSONAL INSIGHTS</div>
+        <h2>See exactly what's behind your score.<br>Change what matters first.</h2>
+        <div class="feature-list">
+          <article><div class="feature-icon"><svg class="ui-icon" viewBox="0 0 48 48"><path d="M9 31a16 16 0 1 1 30 0"/><path d="m24 24 10-8"/><circle cx="24" cy="24" r="2"/></svg></div><div><h3>Room and Home scores</h3><p>A score for each room, and your Home Exposure Score once all seven items are scanned.</p></div></article>
+          <article><div class="feature-icon"><svg class="ui-icon" viewBox="0 0 48 48"><path d="M10 11h28v26H10z"/><path d="M16 18h16M16 24h10M16 30h13"/><circle cx="36" cy="30" r="3"/></svg></div><div><h3>Why this score</h3><p>Every point explained, item by item, using the photos you took.</p></div></article>
+          <article><div class="feature-icon"><svg class="ui-icon" viewBox="0 0 48 48"><path d="M12 8h18l8 8v24H12z"/><path d="M30 8v8h8M18 24h14M18 30h10"/></svg></div><div><h3>Research you can open</h3><p>Tap the research sources on any item to read the studies and manufacturer pages behind it.</p><span class="source-chip">3 research sources ›</span></div></article>
+          <article><div class="feature-icon"><svg class="ui-icon" viewBox="0 0 48 48"><path d="M39 8C23 9 14 18 12 32c7-7 14-10 23-12-6 3-11 7-15 13"/><path d="M12 32c0 5 3 8 8 8"/></svg></div><div><h3>Safe Swaps</h3><p>Ranked by how much each swap would raise your score.</p></div></article>
+          <article><div class="feature-icon"><svg class="ui-icon" viewBox="0 0 48 48"><path d="M37 15a15 15 0 1 0 2 15"/><path d="M37 7v8h-8"/></svg></div><div><h3>Track your progress</h3><p>Re-scan an item after a swap and see your updated score.</p></div></article>
+        </div>
+        <div class="molecule molecule-right" aria-hidden="true"></div>
+      </div>
+      <p class="score-disclaimer">PurePath scores estimate relative exposure potential from the materials and visible condition of the items you scan and the details you confirm. Research shown describes materials and products in general. Scores do not measure microplastics in your home or body and are not a medical diagnosis.</p>
+    </section>
+
+    <section id="early-access" class="launch-card">
+      <div class="launch-icon"><svg class="ui-icon large" viewBox="0 0 48 48"><path d="M24 5 39 11v11c0 10-6 17-15 21C15 39 9 32 9 22V11L24 5Z"/><path d="m17 24 5 5 10-11"/></svg></div>
+      <div class="launch-copy"><h2>PurePath is live.<br>Start with a free Kitchen scan.</h2><p><strong>Available now on the App Store for iPhone.</strong></p></div>
+      <a class="pill-button app-store-cta launch-app-cta" href="https://apps.apple.com/ca/app/id6790146068" target="_blank" rel="noopener"><span>Download on the App Store</span></a>
+    </section>
+  </main>
 
     <footer class="site-footer">
     <div class="footer-brand"><div class="brand"><span class="brand-mark" style="width:44px;height:44px"><img src="logo-badge.png" alt="" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 10px rgba(67,221,255,.4))" /></span><span class="brand-name">PurePath</span></div><p>The microplastic exposure scanner<br>for your home.</p></div>
@@ -396,6 +498,6 @@ m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(
     });
   })();
   </script>
-  <script src="/app-popup.js" defer></script>
+   <script src="/app-popup.js" defer></script>
   <script src="/purepath-chat.js" defer></script></body>
 </html>
